@@ -10,9 +10,9 @@ import signal
 import sys
 
 # --- Zoho CRM Configuration ---
-ZOHO_CLIENT_ID = "1000.8IW0MOI6ABOCQDLA5FDUUWXWJKSAAS"
-ZOHO_CLIENT_SECRET = "f0d37beccc745ac310755268fbfe9ada8f19bf0ef9"
-ZOHO_REFRESH_TOKEN = "1000.6655db60f17657950b3223b0933d84b4.70984bf481a0e6fc39ff883845f68ed2"
+ZOHO_CLIENT_ID = os.environ.get("ZOHO_CLIENT_ID")
+ZOHO_CLIENT_SECRET = os.environ.get("ZOHO_CLIENT_SECRET")
+ZOHO_REFRESH_TOKEN = os.environ.get("ZOHO_REFRESH_TOKEN")
 ZOHO_ACCOUNTS_URL = "https://accounts.zoho.in"
 ZOHO_API_URL = "https://www.zohoapis.in"
 
@@ -26,8 +26,8 @@ logger = logging.getLogger(__name__)
 
 
 # --- Vyapar Configuration ---
-VYAPAR_API_TOKEN = "13350|45efA2LQ8jTEqRZiRJFQNqx3twciOnZydKjKqpVz69e8f347"
-VYAPAR_PHONE_NUMBER_ID = "737192689475724"
+VYAPAR_API_TOKEN = os.environ.get("VYAPAR_API_TOKEN")
+VYAPAR_PHONE_NUMBER_ID = os.environ.get("VYAPAR_PHONE_NUMBER_ID")
 VYAPAR_LIMIT = 50
 MAX_MESSAGES_PER_SUBSCRIBER = 150
 REQUEST_TIMEOUT = 20
@@ -270,4 +270,5 @@ def main():
     logger.info("=== Sync Process Completed Successfully ===")
 
 if __name__ == "__main__":
+
     main()
