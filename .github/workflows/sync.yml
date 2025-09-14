@@ -1,0 +1,31 @@
+name: Zoho Sync Workflow
+
+on:
+  schedule:
+    # This runs the script at the top of every hour
+    - cron: '0 * * * *'
+  workflow_dispatch: # Allows you to run it manually from the Actions tab
+
+jobs:
+  run-sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out repository code
+        uses: actions/checkout@v3
+
+      - name: Set up Python
+        uses: actions/setup-python@v4
+        with:
+          python-version: '3.11'
+
+      - name: Install dependencies
+        run: pip install requests
+
+      - name: Run the sync script
+        env:
+          ZOHO_CLIENT_ID: ${{ secrets.ZOHO_CLIENT_ID }}
+          ZOHO_CLIENT_SECRET: ${{ secrets.ZOHO_CLIENT_SECRET }}
+          ZOHO_REFRESH_TOKEN: ${{ secrets.ZOHO_REFRESH_TOKEN }}
+          VYAPAR_API_TOKEN: ${{ secrets.VYAPAR_API_TOKEN }}
+          VYAPAR_PHONE_NUMBER_ID: ${{ secrets.VYAPAR_PHONE_NUMBER_ID }}
+        run: python get_conversation.py
